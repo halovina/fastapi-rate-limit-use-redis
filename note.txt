@@ -1,0 +1,34 @@
+
+|-- app/
+|   |-- __init__.py
+|   |-- main.py            # Main FastAPI logic & endpoints
+|   |-- crud.py            # Functions for database interaction (Create, Read, Update, Delete)
+|   |-- database.py        # SQLAlchemy database configuration & session
+|   |-- models.py          # SQLAlchemy database table models
+|   |-- schemas.py         # Pydantic data models for request & response validation
+|   |-- config.py          # Connection settings (database, redis)
+|   |-- dependencies.py    # Dependency for rate limiting
+|
+|-- requirements.txt       # List of required Python libraries
+|-- docker-compose.yml     # For easily running Redis & MySQL
+
+
+
+============= testing =========
+
+curl -X 'POST' \
+  'http://127.0.0.1:8000/topup' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "user_id": 1,
+    "amount": 5000
+  }'
+
+
+for i in {1..3}; do \
+  curl -X 'POST' 'http://127.0.0.1:8000/topup' \
+  -H 'Content-Type: application/json' \
+  -d '{"user_id": 1, "amount": 100}' & \
+done
+
+

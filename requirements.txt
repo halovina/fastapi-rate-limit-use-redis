@@ -1,0 +1,7 @@
+fastapi[standard]
+sqlalchemy
+pymysql
+redis
+pydantic[email]
+python-dotenv
+pydantic-settings
